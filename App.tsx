@@ -1,17 +1,17 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { ReviewRequest, StatMetric, AppView, AppNotification, UserRole, User } from './types';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import StatCard from './components/StatCard';
 import ReviewQueue from './components/ReviewQueue';
-import QueueView from './components/QueueView';
-import InvestmentView from './components/InvestmentView';
-import LoanView from './components/LoanView';
-import SettingsView from './components/SettingsView';
-import UsersView from './components/UsersView';
-import SecurityLogsView from './components/SecurityLogsView';
-import FormBuilderView from './components/FormBuilderView';
+const QueueView = lazy(() => import('./components/QueueView'));
+const InvestmentView = lazy(() => import('./components/InvestmentView'));
+const LoanView = lazy(() => import('./components/LoanView'));
+const SettingsView = lazy(() => import('./components/SettingsView'));
+const UsersView = lazy(() => import('./components/UsersView'));
+const SecurityLogsView = lazy(() => import('./components/SecurityLogsView'));
+const FormBuilderView = lazy(() => import('./components/FormBuilderView'));
 import NotificationPanel from './components/NotificationPanel';
 import LogoutModal from './components/LogoutModal';
 import AuthView from './components/AuthView';
@@ -560,7 +560,9 @@ const App: React.FC = () => {
         />
 
         <div className="p-6 md:p-8 max-w-[1600px] mx-auto w-full flex-1">
-          {renderContent()}
+          <Suspense fallback={<div className="flex items-center justify-center h-[60vh] text-slate-400 font-bold">Loading…</div>}>
+            {renderContent()}
+          </Suspense>
         </div>
       </main>
 
