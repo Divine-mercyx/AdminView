@@ -15,7 +15,7 @@ import FormBuilderView from './components/FormBuilderView';
 import NotificationPanel from './components/NotificationPanel';
 import LogoutModal from './components/LogoutModal';
 import AuthView from './components/AuthView';
-import { getDashboardInsights } from './services/geminiService';
+import { getDashboardInsights } from './services/insightsService';
 
 const INITIAL_REQUESTS: ReviewRequest[] = [
   {
